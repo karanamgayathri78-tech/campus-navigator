@@ -1,15 +1,3 @@
-# The build command is configured in the Netlify UI.
-
 [build]
-  # On Netlify, Nitro auto-selects its Netlify preset, which writes static
-  # client assets to `dist/` and the SSR function to .netlify/functions-internal.
-  # (There is no `dist/client` directory in this setup.)
-  publish = "dist"
-
-[build.environment]
-  # The Supabase project URL and publishable (anon) key are public by design:
-  # Vite inlines VITE_* variables into the client bundle, and data access is
-  # enforced by row-level security. Exclude them from secrets scanning so the
-  # build isn't failed for exposing values that are meant to be public.
-  # Server-only secrets (e.g. SUPABASE_SERVICE_ROLE_KEY) remain scanned.
-  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_PUBLISHABLE_KEY,VITE_SUPABASE_URL"
+  publish = "public"
+  command = "echo \"Static website ready\""

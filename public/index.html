@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vignan Campus Navigator (Demo)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="icon-btn mobile-only" aria-label="Toggle panel">☰</button>
+  <div class="brand"><span class="logo">🧭</span><div><b>Vignan Campus Navigator</b><small>Demo prototype · simulated routes</small></div></div>
+  <nav><button data-tab="nav" class="tab on">Navigate</button><button data-tab="qr" class="tab">QR</button><button data-tab="info" class="tab">Info</button></nav>
+</header>
+<main>
+<aside id="panel">
+  <section id="tab-nav" class="pane on">
+    <div class="card">
+      <input id="search" type="search" placeholder="🔍 Search campus buildings…" autocomplete="off">
+      <div id="results" class="results"></div>
+      <label>Start<select id="start"></select></label>
+      <button id="swap" class="ghost">⇅ Swap</button>
+      <label>Destination<select id="dest"></select></label>
+      <div class="row"><button id="go" class="primary">Get route</button><button id="reset" class="ghost">Reset</button></div>
+      <div class="row"><button id="locate" class="ghost">📍 Locate me</button><span class="chip on" id="walk">🚶 Walking</span></div>
+      <p id="gpsMsg" class="note"></p>
+    </div>
+    <div class="card"><h4>Popular</h4><div id="popular" class="chips"></div><h4>Recent</h4><div id="recent" class="chips"></div></div>
+    <div id="routeBox" class="card">
+      <div class="empty">🗺️<p>Choose a start and destination, or tap a marker, to see demo directions.</p></div>
+    </div>
+  </section>
+  <section id="tab-qr" class="pane">
+    <div class="card"><h4>Scan a building QR</h4>
+      <button id="scanBtn" class="primary">📷 Start camera</button><button id="stopBtn" class="ghost" hidden>Stop</button>
+      <div id="reader"></div>
+      <label>Or enter a code manually<input id="qrIn" placeholder="e.g. VIGNAN-DEMO-A"></label>
+      <button id="qrGo" class="primary">Use code</button>
+      <p id="qrMsg" class="note"></p>
+    </div>
+    <div class="card"><h4>Demo QR values</h4><div id="qrList" class="qrlist"></div></div>
+  </section>
+  <section id="tab-info" class="pane">
+    <div class="card"><h4>Buildings</h4><div id="cards"></div></div>
+    <div class="card"><h4>About</h4><p class="note">Vignan University Campus Navigator is a static demo built with HTML, CSS, JavaScript and Leaflet. Coordinates, distances, times and paths are <b>simulated and not officially verified</b>. It is not real GPS navigation.</p></div>
+    <div class="card"><h4>Feedback (saved only in this browser)</h4><textarea id="fb" rows="3" placeholder="Your feedback…"></textarea><button id="fbBtn" class="primary">Save feedback</button><p id="fbMsg" class="note"></p></div>
+  </section>
+</aside>
+<div id="mapWrap">
+  <div id="map"></div>
+  <div id="loading" class="overlay">Loading map…</div>
+  <div id="mapErr" class="banner" hidden>Map tiles couldn’t load. Showing the schematic campus view instead.</div>
+  <div class="mapbtns"><button id="fit" title="Reset map">⟲</button><button id="fs" title="Full screen">⛶</button></div>
+  <div class="disc">Demo data · distances &amp; paths are simulated estimates</div>
+</div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
