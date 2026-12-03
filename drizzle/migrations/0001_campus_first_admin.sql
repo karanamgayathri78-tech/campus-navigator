@@ -1,0 +1,4 @@
+CREATE FUNCTION public.assign_campus_admin() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$ BEGIN IF NEW.email='231fa07051@gmail.com' AND NEW.email_confirmed_at IS NOT NULL THEN INSERT INTO public.user_roles(user_id,role) VALUES(NEW.id,'admin') ON CONFLICT(user_id,role) DO NOTHING; END IF; RETURN NEW; END $$;
+REVOKE EXECUTE ON FUNCTION public.assign_campus_admin() FROM public,anon,authenticated;
+CREATE TRIGGER campus_admin_identity AFTER INSERT OR UPDATE OF email_confirmed_at ON auth.users FOR EACH ROW EXECUTE FUNCTION public.assign_campus_admin();
+INSERT INTO public.user_roles(user_id,role) SELECT id,'admin' FROM auth.users WHERE email='231fa07051@gmail.com' AND email_confirmed_at IS NOT NULL ON CONFLICT(user_id,role) DO NOTHING;

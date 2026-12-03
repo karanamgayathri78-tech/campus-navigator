@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796309477474,
+      "tag": "0000_campus_navigation",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796309511095,
+      "tag": "0001_campus_first_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796310379209,
+      "tag": "0002_surveyed_walking_geometry",
+      "breakpoints": true
+    }
+  ]
+}
