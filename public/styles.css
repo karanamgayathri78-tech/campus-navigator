@@ -1,0 +1,35 @@
+*{box-sizing:border-box}html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#13213c;overflow-x:hidden;background:#f4f6fb}
+.top{height:60px;display:flex;align-items:center;gap:12px;padding:0 16px;background:linear-gradient(135deg,#0b1f4d,#1d3f8f);color:#fff}
+.brand{display:flex;gap:10px;align-items:center;flex:1}.brand small{display:block;opacity:.75;font-size:11px}.logo{font-size:24px}
+nav{display:flex;gap:4px}.tab{background:none;border:0;color:#cfd9f5;padding:8px 12px;border-radius:8px;cursor:pointer}.tab.on{background:rgba(255,255,255,.18);color:#fff}
+main{display:flex;height:calc(100% - 60px)}
+#panel{width:380px;overflow-y:auto;padding:12px;background:#fff;box-shadow:2px 0 12px rgba(0,0,0,.08);z-index:5}
+.pane{display:none}.pane.on{display:block}
+.card{background:#fff;border:1px solid #e3e8f3;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(11,31,77,.05)}
+h4{margin:6px 0}label{display:block;font-size:12px;font-weight:600;margin:8px 0}
+select,input,textarea{width:100%;padding:11px;margin-top:4px;border:1px solid #cdd6ea;border-radius:10px;font:inherit;background:#fff}
+button{font:inherit;cursor:pointer;min-height:42px;padding:0 14px;border-radius:10px;border:0}
+.primary{background:#0b1f4d;color:#fff;margin-top:8px}.ghost{background:#eef2fb;color:#0b1f4d;margin-top:8px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:7px 11px;border-radius:99px;background:#eef2fb;font-size:13px;cursor:pointer;border:0;min-height:0}
+.chip.on{background:#dff3e6;color:#17663a;text-align:center}
+.results div,.step{padding:10px;border-radius:10px;cursor:pointer}.results div:hover{background:#eef2fb}
+.note{font-size:12px;color:#55637f}.empty{text-align:center;color:#6b7893;font-size:14px}.empty{font-size:30px}.empty p{font-size:14px}
+.sum{display:flex;gap:10px;font-weight:700;margin-bottom:8px}.sum span{background:#eef2fb;padding:6px 10px;border-radius:8px}
+.step{display:flex;gap:10px;align-items:center;border:1px solid transparent}.step.cur{background:#e8efff;border-color:#1d3f8f}
+.step .ic{width:30px;height:30px;border-radius:50%;background:#0b1f4d;color:#fff;display:grid;place-items:center;flex:none}.step small{color:#6b7893}
+.qrlist div{font-size:13px;padding:4px 0;border-bottom:1px dashed #e3e8f3}.qrlist code{background:#eef2fb;padding:2px 6px;border-radius:6px}
+#mapWrap{flex:1;position:relative;min-width:0}#map{height:100%;width:100%;background:repeating-linear-gradient(0deg,#eaf0fb 0 39px,#dbe5f7 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,#dbe5f7 39px 40px)}
+#mapWrap.fs{position:fixed;inset:0;z-index:1000}
+.overlay{position:absolute;inset:0;background:#fff;display:grid;place-items:center;z-index:900;transition:opacity .4s}.overlay.hide{opacity:0;pointer-events:none}
+.banner{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#fff3cd;padding:8px 14px;border-radius:10px;z-index:800;font-size:13px;max-width:90%}
+.mapbtns{position:absolute;top:10px;right:10px;z-index:800;display:flex;flex-direction:column;gap:6px}.mapbtns button{width:42px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);font-size:18px}
+.disc{position:absolute;bottom:18px;left:10px;z-index:800;background:rgba(255,255,255,.92);padding:4px 10px;border-radius:8px;font-size:11px}
+.pin{font-size:22px;background:#fff;border:2px solid #0b1f4d;border-radius:50%;width:36px!important;height:36px!important;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.pin.s{background:#17a34a}.pin.t{background:#dc2626}.walker{background:#2563eb;border:3px solid #fff;border-radius:50%;width:18px!important;height:18px!important;box-shadow:0 0 0 4px rgba(37,99,235,.35)}
+.mobile-only{display:none}.icon-btn{background:rgba(255,255,255,.18);color:#fff;width:42px;padding:0;font-size:20px}
+@media(max-width:800px){
+ .mobile-only{display:block}nav .tab{padding:8px}.brand small{display:none}
+ main{flex-direction:column-reverse}#mapWrap{flex:1}
+ #panel{width:100%;height:46%;border-radius:18px 18px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.15);margin-top:-14px}
+ #panel.min{height:0;padding:0;overflow:hidden}}

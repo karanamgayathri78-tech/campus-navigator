@@ -1,1 +1,0 @@
-export const campusHead = (title: string, description: string) => ({ meta: [{title:`${title} · Vignan Campus`},{name:'description',content:description},{property:'og:title',content:`${title} · Vignan Campus`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}] });
